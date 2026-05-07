@@ -1,0 +1,13 @@
+/*
+ * adc.h
+ *
+ *  Created on: Apr 29, 2026
+ *      Author: Admin
+ */
+
+#ifndef STM32L4XX_HAL_DRIVER_INC_ADC_H_
+#define STM32L4XX_HAL_DRIVER_INC_ADC_H_
+
+
+
+#endif /* STM32L4XX_HAL_DRIVER_INC_ADC_H_ */

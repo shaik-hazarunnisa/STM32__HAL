@@ -1,0 +1,7 @@
+../Src/main.c:34:5:main	3
+../Src/main.c:112:6:I2C1_EV_IRQHandler	1
+../Src/main.c:117:6:I2C1_ER_IRQHandler	1
+../Src/main.c:122:6:usart_init	1
+../Src/main.c:149:6:SystemClock_Config	1
+../Src/main.c:175:6:HAL_I2C_MemRxCpltCallback	2
+../Src/main.c:183:6:SysTick_Handler	1

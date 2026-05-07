@@ -1,0 +1,10 @@
+17:02:16 **** Incremental Build of configuration Debug for project 09_HAL_I2C_interrupt ****
+make -j4 all 
+arm-none-eabi-size  09_HAL_I2C_interrupt.elf 
+   text	   data	    bss	    dec	    hex	filename
+  21544	     92	   2148	  23784	   5ce8	09_HAL_I2C_interrupt.elf
+Finished building: default.size.stdout
+ 
+
+17:02:17 Build Finished. 0 errors, 0 warnings. (took 582ms)
+

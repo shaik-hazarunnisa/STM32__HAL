@@ -1,0 +1,10 @@
+12:02:56 **** Incremental Build of configuration Debug for project 16_HAL_DAC ****
+make -j4 all 
+arm-none-eabi-size  16_HAL_DAC.elf 
+   text	   data	    bss	    dec	    hex	filename
+   6616	     12	   1588	   8216	   2018	16_HAL_DAC.elf
+Finished building: default.size.stdout
+ 
+
+12:02:57 Build Finished. 0 errors, 0 warnings. (took 955ms)
+

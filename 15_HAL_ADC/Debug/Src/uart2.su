@@ -1,0 +1,2 @@
+../Src/uart2.c:14:5:__io_putchar	16	static
+../Src/uart2.c:35:6:uart2_init	40	static

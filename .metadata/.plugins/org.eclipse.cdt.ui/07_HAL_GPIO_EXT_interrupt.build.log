@@ -1,0 +1,17 @@
+15:50:06 **** Incremental Build of configuration Debug for project 07_HAL_GPIO_EXT_interrupt ****
+make -j4 all 
+arm-none-eabi-gcc "../Src/main.c" -mcpu=cortex-m4 -std=gnu11 -g3 -DDEBUG -DNUCLEO_L476RG -DUSE_HAL_DRIVER -DSTM32L476xx -c -I../Inc -I"C:/Users/Admin/OneDrive - BITSILICA Pvt. Ltd/documents/STM32_W/07_HAL_GPIO_EXT_interrupt/Drivers/CMSIS/Include" -I"C:/Users/Admin/OneDrive - BITSILICA Pvt. Ltd/documents/STM32_W/07_HAL_GPIO_EXT_interrupt/Drivers/CMSIS/Device/ST/STM32L4xx/Include" -I"C:/Users/Admin/OneDrive - BITSILICA Pvt. Ltd/documents/STM32_W/07_HAL_GPIO_EXT_interrupt/Drivers/STM32L4xx_HAL_Driver/Inc" -O0 -ffunction-sections -fdata-sections -Wall -fstack-usage -fcyclomatic-complexity -MMD -MP -MF"Src/main.d" -MT"Src/main.o" --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -o "Src/main.o"
+arm-none-eabi-gcc -o "07_HAL_GPIO_EXT_interrupt.elf" @"objects.list"   -mcpu=cortex-m4 -T"C:\Users\Admin\OneDrive - BITSILICA Pvt. Ltd\documents\STM32_W\07_HAL_GPIO_EXT_interrupt\STM32L476RGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="07_HAL_GPIO_EXT_interrupt.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Finished building target: 07_HAL_GPIO_EXT_interrupt.elf
+ 
+arm-none-eabi-size  07_HAL_GPIO_EXT_interrupt.elf 
+arm-none-eabi-objdump -h -S 07_HAL_GPIO_EXT_interrupt.elf  > "07_HAL_GPIO_EXT_interrupt.list"
+   text	   data	    bss	    dec	    hex	filename
+   1600	     12	   1572	   3184	    c70	07_HAL_GPIO_EXT_interrupt.elf
+Finished building: default.size.stdout
+ 
+Finished building: 07_HAL_GPIO_EXT_interrupt.list
+ 
+
+15:50:07 Build Finished. 0 errors, 0 warnings. (took 1s.464ms)
+

@@ -1,0 +1,5 @@
+../Src/main.c:22:5:main	32	static
+../Src/main.c:52:6:RTC_Init	216	static
+../Src/main.c:103:6:SysTick_Handler	8	static
+../Src/main.c:109:6:usart_init	40	static
+../Src/main.c:136:6:SystemClock_Config	96	static

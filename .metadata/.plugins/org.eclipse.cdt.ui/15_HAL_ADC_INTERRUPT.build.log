@@ -1,0 +1,10 @@
+15:55:05 **** Incremental Build of configuration Debug for project 15_HAL_ADC_INTERRUPT ****
+make -j4 all 
+arm-none-eabi-size  15_HAL_ADC_INTERRUPT.elf 
+   text	   data	    bss	    dec	    hex	filename
+   9012	     12	   1676	  10700	   29cc	15_HAL_ADC_INTERRUPT.elf
+Finished building: default.size.stdout
+ 
+
+15:55:06 Build Finished. 0 errors, 0 warnings. (took 426ms)
+

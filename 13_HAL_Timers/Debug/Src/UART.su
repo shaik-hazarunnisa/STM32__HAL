@@ -1,0 +1,2 @@
+../Src/UART.c:14:6:usart_init	40	static
+../Src/UART.c:41:6:SystemClock_Config	96	static

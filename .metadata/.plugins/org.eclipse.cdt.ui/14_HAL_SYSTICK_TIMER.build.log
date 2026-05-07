@@ -1,0 +1,10 @@
+12:24:35 **** Incremental Build of configuration Debug for project 14_HAL_SYSTICK_TIMER ****
+make -j4 all 
+arm-none-eabi-size  14_HAL_SYSTICK_TIMER.elf 
+   text	   data	    bss	    dec	    hex	filename
+   5636	     12	   1572	   7220	   1c34	14_HAL_SYSTICK_TIMER.elf
+Finished building: default.size.stdout
+ 
+
+12:24:36 Build Finished. 0 errors, 0 warnings. (took 434ms)
+
