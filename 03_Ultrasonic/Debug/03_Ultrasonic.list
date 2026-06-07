@@ -39,15 +39,15 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  17 .debug_macro  0002816a  00000000  00000000  000159d6  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_line   0000ebd9  00000000  00000000  0003db40  2**0
+ 18 .debug_line   0000e7a1  00000000  00000000  0003db40  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .debug_str    00105d57  00000000  00000000  0004c719  2**0
+ 19 .debug_str    00105d39  00000000  00000000  0004c2e1  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 20 .comment      00000043  00000000  00000000  00152470  2**0
+ 20 .comment      00000043  00000000  00000000  0015201a  2**0
                   CONTENTS, READONLY
- 21 .debug_frame  00003d98  00000000  00000000  001524b4  2**2
+ 21 .debug_frame  00003d98  00000000  00000000  00152060  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 22 .debug_line_str 00000073  00000000  00000000  0015624c  2**0
+ 22 .debug_line_str 00000073  00000000  00000000  00155df8  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -9346,111 +9346,49 @@ void *_sbrk(ptrdiff_t incr)
  8003d9c:	200002e8 	.word	0x200002e8
 
 08003da0 <Reset_Handler>:
-
-  .section .text.Reset_Handler
-  .weak Reset_Handler
-  .type Reset_Handler, %function
-Reset_Handler:
-  ldr   r0, =_estack
  8003da0:	480d      	ldr	r0, [pc, #52]	@ (8003dd8 <LoopForever+0x2>)
-  mov   sp, r0          /* set stack pointer */
  8003da2:	4685      	mov	sp, r0
-/* Call the clock system initialization function.*/
-  bl  SystemInit
  8003da4:	f3af 8000 	nop.w
-
-/* Copy the data segment initializers from flash to SRAM */
-  ldr r0, =_sdata
  8003da8:	480c      	ldr	r0, [pc, #48]	@ (8003ddc <LoopForever+0x6>)
-  ldr r1, =_edata
  8003daa:	490d      	ldr	r1, [pc, #52]	@ (8003de0 <LoopForever+0xa>)
-  ldr r2, =_sidata
  8003dac:	4a0d      	ldr	r2, [pc, #52]	@ (8003de4 <LoopForever+0xe>)
-  movs r3, #0
  8003dae:	2300      	movs	r3, #0
-  b LoopCopyDataInit
  8003db0:	e002      	b.n	8003db8 <LoopCopyDataInit>
 
 08003db2 <CopyDataInit>:
-
-CopyDataInit:
-  ldr r4, [r2, r3]
  8003db2:	58d4      	ldr	r4, [r2, r3]
-  str r4, [r0, r3]
  8003db4:	50c4      	str	r4, [r0, r3]
-  adds r3, r3, #4
  8003db6:	3304      	adds	r3, #4
 
 08003db8 <LoopCopyDataInit>:
-
-LoopCopyDataInit:
-  adds r4, r0, r3
  8003db8:	18c4      	adds	r4, r0, r3
-  cmp r4, r1
  8003dba:	428c      	cmp	r4, r1
-  bcc CopyDataInit
  8003dbc:	d3f9      	bcc.n	8003db2 <CopyDataInit>
-
-/* Zero fill the bss segment. */
-  ldr r2, =_sbss
  8003dbe:	4a0a      	ldr	r2, [pc, #40]	@ (8003de8 <LoopForever+0x12>)
-  ldr r4, =_ebss
  8003dc0:	4c0a      	ldr	r4, [pc, #40]	@ (8003dec <LoopForever+0x16>)
-  movs r3, #0
  8003dc2:	2300      	movs	r3, #0
-  b LoopFillZerobss
  8003dc4:	e001      	b.n	8003dca <LoopFillZerobss>
 
 08003dc6 <FillZerobss>:
-
-FillZerobss:
-  str  r3, [r2]
  8003dc6:	6013      	str	r3, [r2, #0]
-  adds r2, r2, #4
  8003dc8:	3204      	adds	r2, #4
 
 08003dca <LoopFillZerobss>:
-
-LoopFillZerobss:
-  cmp r2, r4
  8003dca:	42a2      	cmp	r2, r4
-  bcc FillZerobss
  8003dcc:	d3fb      	bcc.n	8003dc6 <FillZerobss>
-
-
-/* Call static constructors */
-  bl __libc_init_array
  8003dce:	f000 f841 	bl	8003e54 <__libc_init_array>
-/* Call the application's entry point.*/
-
-  bl main
  8003dd2:	f7ff fd41 	bl	8003858 <main>
 
 08003dd6 <LoopForever>:
-
-LoopForever:
-  b LoopForever
  8003dd6:	e7fe      	b.n	8003dd6 <LoopForever>
-  ldr   r0, =_estack
  8003dd8:	20018000 	.word	0x20018000
-  ldr r0, =_sdata
  8003ddc:	20000000 	.word	0x20000000
-  ldr r1, =_edata
  8003de0:	2000005c 	.word	0x2000005c
-  ldr r2, =_sidata
  8003de4:	080047fc 	.word	0x080047fc
-  ldr r2, =_sbss
  8003de8:	2000005c 	.word	0x2000005c
-  ldr r4, =_ebss
  8003dec:	200002e8 	.word	0x200002e8
 
 08003df0 <ADC1_2_IRQHandler>:
- * @retval : None
-*/
-  .section .text.Default_Handler,"ax",%progbits
-Default_Handler:
-Infinite_Loop:
-  b Infinite_Loop
  8003df0:	e7fe      	b.n	8003df0 <ADC1_2_IRQHandler>
 	...
 

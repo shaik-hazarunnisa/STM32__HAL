@@ -1,0 +1,13 @@
+../Src/main.c:58:6:Flash_WriteEnable	1
+../Src/main.c:73:6:Flash_EraseSector	1
+../Src/main.c:91:6:HAL_SPI_TxRxCpltCallback	2
+../Src/main.c:99:9:Flash_ReadStatus	1
+../Src/main.c:112:6:Flash_WaitBusy	2
+../Src/main.c:117:6:Flash_ReadID_IT	2
+../Src/main.c:138:6:Flash_WriteData_IT	1
+../Src/main.c:159:6:Flash_ReadData_IT	2
+../Src/main.c:181:5:main	1
+../Src/main.c:210:6:SPI1_IRQHandler	1
+../Src/main.c:214:6:usart_init	1
+../Src/main.c:241:6:SystemClock_Config	1
+../Src/main.c:268:6:SysTick_Handler	1

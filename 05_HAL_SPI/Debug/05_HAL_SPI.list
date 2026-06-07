@@ -23,9 +23,9 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, ALLOC, LOAD, DATA
   9 .sram2        00000000  10000000  10000000  0000605c  2**0
                   CONTENTS
- 10 .bss          000003a8  2000005c  2000005c  0000605c  2**2
+ 10 .bss          000003bc  2000005c  2000005c  0000605c  2**2
                   ALLOC
- 11 ._user_heap_stack 00000604  20000404  20000404  0000605c  2**0
+ 11 ._user_heap_stack 00000600  20000418  20000418  0000605c  2**0
                   ALLOC
  12 .ARM.attributes 00000030  00000000  00000000  0000605c  2**0
                   CONTENTS, READONLY
@@ -39,15 +39,15 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  17 .debug_macro  00025e16  00000000  00000000  00012f04  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_line   0000bb5d  00000000  00000000  00038d1a  2**0
+ 18 .debug_line   0000b72b  00000000  00000000  00038d1a  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .debug_str    000eb480  00000000  00000000  00044877  2**0
+ 19 .debug_str    000eb4b2  00000000  00000000  00044445  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 20 .comment      00000043  00000000  00000000  0012fcf7  2**0
+ 20 .comment      00000043  00000000  00000000  0012f8f7  2**0
                   CONTENTS, READONLY
- 21 .debug_frame  00002cc4  00000000  00000000  0012fd3c  2**2
+ 21 .debug_frame  00002cc4  00000000  00000000  0012f93c  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 22 .debug_line_str 00000073  00000000  00000000  00132a00  2**0
+ 22 .debug_line_str 00000073  00000000  00000000  00132600  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -8833,7 +8833,7 @@ static void UART_EndRxTransfer(UART_HandleTypeDef *huart)
 08003668 <Flash_WriteEnable>:
 uint8_t tx_buffer[256];
 uint8_t rx_buffer[256];
-char msg[80];
+char msg[100];
 
 void Flash_WriteEnable(void)
 {
@@ -8866,7 +8866,7 @@ void Flash_WriteEnable(void)
  800369a:	46bd      	mov	sp, r7
  800369c:	bd80      	pop	{r7, pc}
  800369e:	bf00      	nop
- 80036a0:	20000254 	.word	0x20000254
+ 80036a0:	20000268 	.word	0x20000268
 
 080036a4 <Flash_ReadStatus>:
 
@@ -8910,7 +8910,7 @@ uint8_t Flash_ReadStatus(void)
  80036e2:	3708      	adds	r7, #8
  80036e4:	46bd      	mov	sp, r7
  80036e6:	bd80      	pop	{r7, pc}
- 80036e8:	20000254 	.word	0x20000254
+ 80036e8:	20000268 	.word	0x20000268
 
 080036ec <Flash_WaitBusy>:
 
@@ -8991,7 +8991,7 @@ void Flash_ReadID(void)
  800376e:	3708      	adds	r7, #8
  8003770:	46bd      	mov	sp, r7
  8003772:	bd80      	pop	{r7, pc}
- 8003774:	20000254 	.word	0x20000254
+ 8003774:	20000268 	.word	0x20000268
  8003778:	08004534 	.word	0x08004534
  800377c:	20000204 	.word	0x20000204
  8003780:	2000007c 	.word	0x2000007c
@@ -9061,7 +9061,7 @@ void Flash_WriteData(uint32_t address, uint8_t *data, uint16_t size)
  80037ea:	46bd      	mov	sp, r7
  80037ec:	bd80      	pop	{r7, pc}
  80037ee:	bf00      	nop
- 80037f0:	20000254 	.word	0x20000254
+ 80037f0:	20000268 	.word	0x20000268
 
 080037f4 <Flash_ReadData>:
 
@@ -9122,7 +9122,7 @@ void Flash_ReadData(uint32_t address, uint8_t *buffer, uint16_t size)
  8003852:	46bd      	mov	sp, r7
  8003854:	bd80      	pop	{r7, pc}
  8003856:	bf00      	nop
- 8003858:	20000254 	.word	0x20000254
+ 8003858:	20000268 	.word	0x20000268
 
 0800385c <main>:
 
@@ -9154,7 +9154,8 @@ int main()
 	    HAL_Delay(100);
  8003886:	2064      	movs	r0, #100	@ 0x64
  8003888:	f7fc ff0c 	bl	80006a4 <HAL_Delay>
-
+	    while(1)
+	   	   	       {
 	    Flash_ReadID();
  800388c:	f7ff ff3c 	bl	8003708 <Flash_ReadID>
 
@@ -9199,10 +9200,9 @@ int main()
  80038de:	4906      	ldr	r1, [pc, #24]	@ (80038f8 <main+0x9c>)
  80038e0:	4806      	ldr	r0, [pc, #24]	@ (80038fc <main+0xa0>)
  80038e2:	f7ff f969 	bl	8002bb8 <HAL_UART_Transmit>
-
-	       while(1)
+	    Flash_ReadID();
  80038e6:	bf00      	nop
- 80038e8:	e7fd      	b.n	80038e6 <main+0x8a>
+ 80038e8:	e7d0      	b.n	800388c <main+0x30>
  80038ea:	bf00      	nop
  80038ec:	08004560 	.word	0x08004560
  80038f0:	20000104 	.word	0x20000104
@@ -9211,7 +9211,7 @@ int main()
  80038fc:	2000007c 	.word	0x2000007c
 
 08003900 <usart_init>:
-	       {
+
 	       }
 }
 
@@ -9551,7 +9551,7 @@ void MX_SPI1_Init(void)
  8003b0c:	46bd      	mov	sp, r7
  8003b0e:	bd80      	pop	{r7, pc}
  8003b10:	40021000 	.word	0x40021000
- 8003b14:	20000254 	.word	0x20000254
+ 8003b14:	20000268 	.word	0x20000268
  8003b18:	40013000 	.word	0x40013000
 
 08003b1c <_sbrk>:
@@ -9632,115 +9632,53 @@ void *_sbrk(ptrdiff_t incr)
  8003b76:	bd80      	pop	{r7, pc}
  8003b78:	20018000 	.word	0x20018000
  8003b7c:	00000400 	.word	0x00000400
- 8003b80:	200002b8 	.word	0x200002b8
- 8003b84:	20000408 	.word	0x20000408
+ 8003b80:	200002cc 	.word	0x200002cc
+ 8003b84:	20000418 	.word	0x20000418
 
 08003b88 <Reset_Handler>:
-
-  .section .text.Reset_Handler
-  .weak Reset_Handler
-  .type Reset_Handler, %function
-Reset_Handler:
-  ldr   r0, =_estack
  8003b88:	480d      	ldr	r0, [pc, #52]	@ (8003bc0 <LoopForever+0x2>)
-  mov   sp, r0          /* set stack pointer */
  8003b8a:	4685      	mov	sp, r0
-/* Call the clock system initialization function.*/
-  bl  SystemInit
  8003b8c:	f3af 8000 	nop.w
-
-/* Copy the data segment initializers from flash to SRAM */
-  ldr r0, =_sdata
  8003b90:	480c      	ldr	r0, [pc, #48]	@ (8003bc4 <LoopForever+0x6>)
-  ldr r1, =_edata
  8003b92:	490d      	ldr	r1, [pc, #52]	@ (8003bc8 <LoopForever+0xa>)
-  ldr r2, =_sidata
  8003b94:	4a0d      	ldr	r2, [pc, #52]	@ (8003bcc <LoopForever+0xe>)
-  movs r3, #0
  8003b96:	2300      	movs	r3, #0
-  b LoopCopyDataInit
  8003b98:	e002      	b.n	8003ba0 <LoopCopyDataInit>
 
 08003b9a <CopyDataInit>:
-
-CopyDataInit:
-  ldr r4, [r2, r3]
  8003b9a:	58d4      	ldr	r4, [r2, r3]
-  str r4, [r0, r3]
  8003b9c:	50c4      	str	r4, [r0, r3]
-  adds r3, r3, #4
  8003b9e:	3304      	adds	r3, #4
 
 08003ba0 <LoopCopyDataInit>:
-
-LoopCopyDataInit:
-  adds r4, r0, r3
  8003ba0:	18c4      	adds	r4, r0, r3
-  cmp r4, r1
  8003ba2:	428c      	cmp	r4, r1
-  bcc CopyDataInit
  8003ba4:	d3f9      	bcc.n	8003b9a <CopyDataInit>
-
-/* Zero fill the bss segment. */
-  ldr r2, =_sbss
  8003ba6:	4a0a      	ldr	r2, [pc, #40]	@ (8003bd0 <LoopForever+0x12>)
-  ldr r4, =_ebss
  8003ba8:	4c0a      	ldr	r4, [pc, #40]	@ (8003bd4 <LoopForever+0x16>)
-  movs r3, #0
  8003baa:	2300      	movs	r3, #0
-  b LoopFillZerobss
  8003bac:	e001      	b.n	8003bb2 <LoopFillZerobss>
 
 08003bae <FillZerobss>:
-
-FillZerobss:
-  str  r3, [r2]
  8003bae:	6013      	str	r3, [r2, #0]
-  adds r2, r2, #4
  8003bb0:	3204      	adds	r2, #4
 
 08003bb2 <LoopFillZerobss>:
-
-LoopFillZerobss:
-  cmp r2, r4
  8003bb2:	42a2      	cmp	r2, r4
-  bcc FillZerobss
  8003bb4:	d3fb      	bcc.n	8003bae <FillZerobss>
-
-
-/* Call static constructors */
-  bl __libc_init_array
  8003bb6:	f000 f841 	bl	8003c3c <__libc_init_array>
-/* Call the application's entry point.*/
-
-  bl main
  8003bba:	f7ff fe4f 	bl	800385c <main>
 
 08003bbe <LoopForever>:
-
-LoopForever:
-  b LoopForever
  8003bbe:	e7fe      	b.n	8003bbe <LoopForever>
-  ldr   r0, =_estack
  8003bc0:	20018000 	.word	0x20018000
-  ldr r0, =_sdata
  8003bc4:	20000000 	.word	0x20000000
-  ldr r1, =_edata
  8003bc8:	2000005c 	.word	0x2000005c
-  ldr r2, =_sidata
  8003bcc:	08004604 	.word	0x08004604
-  ldr r2, =_sbss
  8003bd0:	2000005c 	.word	0x2000005c
-  ldr r4, =_ebss
- 8003bd4:	20000404 	.word	0x20000404
+ 8003bd4:	20000418 	.word	0x20000418
 
 08003bd8 <ADC1_2_IRQHandler>:
- * @retval : None
-*/
-  .section .text.Default_Handler,"ax",%progbits
-Default_Handler:
-Infinite_Loop:
-  b Infinite_Loop
  8003bd8:	e7fe      	b.n	8003bd8 <ADC1_2_IRQHandler>
 	...
 
@@ -9896,7 +9834,7 @@ Infinite_Loop:
  8003d12:	e7ca      	b.n	8003caa <_free_r+0x22>
  8003d14:	bd38      	pop	{r3, r4, r5, pc}
  8003d16:	bf00      	nop
- 8003d18:	20000400 	.word	0x20000400
+ 8003d18:	20000414 	.word	0x20000414
 
 08003d1c <sbrk_aligned>:
  8003d1c:	b570      	push	{r4, r5, r6, lr}
@@ -9926,7 +9864,7 @@ Infinite_Loop:
  8003d56:	d1f2      	bne.n	8003d3e <sbrk_aligned+0x22>
  8003d58:	e7ef      	b.n	8003d3a <sbrk_aligned+0x1e>
  8003d5a:	bf00      	nop
- 8003d5c:	200003fc 	.word	0x200003fc
+ 8003d5c:	20000410 	.word	0x20000410
 
 08003d60 <_malloc_r>:
  8003d60:	e92d 43f8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, lr}
@@ -10036,19 +9974,19 @@ Infinite_Loop:
  8003e56:	6005      	str	r5, [r0, #0]
  8003e58:	e7d6      	b.n	8003e08 <_malloc_r+0xa8>
  8003e5a:	bf00      	nop
- 8003e5c:	20000400 	.word	0x20000400
+ 8003e5c:	20000414 	.word	0x20000414
 
 08003e60 <__malloc_lock>:
  8003e60:	4801      	ldr	r0, [pc, #4]	@ (8003e68 <__malloc_lock+0x8>)
  8003e62:	f7ff bf0f 	b.w	8003c84 <__retarget_lock_acquire_recursive>
  8003e66:	bf00      	nop
- 8003e68:	200003f8 	.word	0x200003f8
+ 8003e68:	2000040c 	.word	0x2000040c
 
 08003e6c <__malloc_unlock>:
  8003e6c:	4801      	ldr	r0, [pc, #4]	@ (8003e74 <__malloc_unlock+0x8>)
  8003e6e:	f7ff bf0a 	b.w	8003c86 <__retarget_lock_release_recursive>
  8003e72:	bf00      	nop
- 8003e74:	200003f8 	.word	0x200003f8
+ 8003e74:	2000040c 	.word	0x2000040c
 
 08003e78 <__ssputs_r>:
  8003e78:	e92d 47f0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, lr}
@@ -10698,7 +10636,7 @@ Infinite_Loop:
  800448a:	b103      	cbz	r3, 800448e <_sbrk_r+0x1a>
  800448c:	6023      	str	r3, [r4, #0]
  800448e:	bd38      	pop	{r3, r4, r5, pc}
- 8004490:	200003f4 	.word	0x200003f4
+ 8004490:	20000408 	.word	0x20000408
 
 08004494 <memcpy>:
  8004494:	440a      	add	r2, r1

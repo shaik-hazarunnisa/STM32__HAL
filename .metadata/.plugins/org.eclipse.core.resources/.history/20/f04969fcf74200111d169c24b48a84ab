@@ -1,9 +1,0 @@
-
-
-#ifndef UART_H_
-#define UART_H_
-
-
-void usart_init(void);
-void SystemClock_Config(void);
-#endif /* UART_H_ */

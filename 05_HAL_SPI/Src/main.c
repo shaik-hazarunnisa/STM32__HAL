@@ -26,7 +26,7 @@ void SystemClock_Config(void);
 
 uint8_t tx_buffer[256];
 uint8_t rx_buffer[256];
-char msg[80];
+char msg[100];
 
 void Flash_WriteEnable(void)
 {
@@ -113,7 +113,8 @@ int main()
 	    char test_data[] = "STM32 SPI FLASH TEST";
 
 	    HAL_Delay(100);
-
+	    while(1)
+	   	   	       {
 	    Flash_ReadID();
 
 	    Flash_WriteData(0x000000, (uint8_t*)test_data, strlen(test_data));
@@ -124,8 +125,7 @@ int main()
 	    sprintf(msg, "Read Data: %s\r\n", rx_buffer);
 	       HAL_UART_Transmit(&huart2, (uint8_t*)msg, strlen(msg), 100);
 
-	       while(1)
-	       {
+
 	       }
 }
 

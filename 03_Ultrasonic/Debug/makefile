@@ -60,8 +60,8 @@ all: main-build
 main-build: 03_Ultrasonic.elf secondary-outputs
 
 # Tool invocations
-03_Ultrasonic.elf 03_Ultrasonic.map: $(OBJS) $(USER_OBJS) C:\Users\Admin\OneDrive\ -\ BITSILICA\ Pvt.\ Ltd\documents\STM32_W\03_Ultrasonic\STM32L476RGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "03_Ultrasonic.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Admin\OneDrive - BITSILICA Pvt. Ltd\documents\STM32_W\03_Ultrasonic\STM32L476RGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="03_Ultrasonic.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+03_Ultrasonic.elf 03_Ultrasonic.map: $(OBJS) $(USER_OBJS) C:\Users\Admin\Documents\STM32_W\03_Ultrasonic\STM32L476RGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "03_Ultrasonic.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Admin\Documents\STM32_W\03_Ultrasonic\STM32L476RGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="03_Ultrasonic.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

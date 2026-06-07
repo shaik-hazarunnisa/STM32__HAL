@@ -60,8 +60,8 @@ all: main-build
 main-build: 10_HAL_SPI2_Interrupt.elf secondary-outputs
 
 # Tool invocations
-10_HAL_SPI2_Interrupt.elf 10_HAL_SPI2_Interrupt.map: $(OBJS) $(USER_OBJS) C:\Users\Admin\OneDrive\ -\ BITSILICA\ Pvt.\ Ltd\documents\STM32_W\10_HAL_SPI2_Interrupt\STM32L476RGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "10_HAL_SPI2_Interrupt.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Admin\OneDrive - BITSILICA Pvt. Ltd\documents\STM32_W\10_HAL_SPI2_Interrupt\STM32L476RGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="10_HAL_SPI2_Interrupt.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+10_HAL_SPI2_Interrupt.elf 10_HAL_SPI2_Interrupt.map: $(OBJS) $(USER_OBJS) C:\Users\Admin\Documents\STM32_W\10_HAL_SPI2_Interrupt\STM32L476RGTX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "10_HAL_SPI2_Interrupt.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m4 -T"C:\Users\Admin\Documents\STM32_W\10_HAL_SPI2_Interrupt\STM32L476RGTX_FLASH.ld" --specs=nosys.specs -Wl,-Map="10_HAL_SPI2_Interrupt.map" -Wl,--gc-sections -static --specs=nano.specs -mfpu=fpv4-sp-d16 -mfloat-abi=hard -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 
